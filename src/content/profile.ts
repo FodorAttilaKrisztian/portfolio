@@ -92,7 +92,7 @@ export const profile: Profile = {
   // empty profile.
   links: [
     { label: 'GitHub', href: 'https://github.com/FodorAttilaKrisztian', kind: 'github' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/fodor-attila-606b141a6/', kind: 'linkedin' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/attila-fodor-606b141a6/', kind: 'linkedin' },
     { label: 'CV (PDF)', href: '/cv.pdf', kind: 'cv' },
   ],
 

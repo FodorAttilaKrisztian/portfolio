@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- EXAMPLE. 1340 x 536 (2.5:1). Replace with your own. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 536" width="1340" height="536"
+     font-family="'IBM Plex Sans', system-ui, -apple-system, sans-serif" role="img"
+     aria-label="The published pipeline is shown above our reproduction, with three points of divergence marked: undocumented contrast normalisation, an unstated train and test split, and a post-processing step given without parameters. Our Dice score was 0.78 against the published 0.82, with 0.03 of the 0.04 gap attributed to those three steps.">
+
+  <rect width="1340" height="536" fill="#ffffff"/>
+  <defs>
+    <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#54545f"/>
+    </marker>
+  </defs>
+
+  <text x="48" y="56" font-size="24" font-weight="600" fill="#141416"
+        font-family="'Space Grotesk', system-ui, sans-serif">Reproducing a segmentation result from the paper alone</text>
+  <text x="48" y="85" font-size="15" fill="#54545f">DRIVE dataset. Where the two pipelines diverge is the finding, not the score.</text>
+
+  <!-- ===== published row ===== -->
+  <text x="48" y="128" font-size="12" font-weight="600" fill="#54545f" letter-spacing="1.6"
+        font-family="'IBM Plex Mono', monospace">AS PUBLISHED</text>
+  <rect x="48" y="140" width="168" height="62" rx="8" fill="#f4f4f6" stroke="#dcdce3" stroke-width="1.5"/>
+  <text x="132" y="177" font-size="14" fill="#141416" text-anchor="middle">DRIVE images</text>
+  <line x1="222" y1="171" x2="256" y2="171" stroke="#54545f" stroke-width="1.6" marker-end="url(#a3)"/>
+
+  <rect x="264" y="140" width="190" height="62" rx="8" fill="#f4f4f6" stroke="#dcdce3" stroke-width="1.5"/>
+  <text x="359" y="167" font-size="14" fill="#141416" text-anchor="middle">preprocessing</text>
+  <text x="359" y="188" font-size="11" fill="#8a8a96" text-anchor="middle">method not stated</text>
+  <line x1="460" y1="171" x2="494" y2="171" stroke="#54545f" stroke-width="1.6" marker-end="url(#a3)"/>
+
+  <rect x="502" y="140" width="168" height="62" rx="8" fill="#f4f4f6" stroke="#dcdce3" stroke-width="1.5"/>
+  <text x="586" y="177" font-size="14" fill="#141416" text-anchor="middle">U-Net variant</text>
+  <line x1="676" y1="171" x2="710" y2="171" stroke="#54545f" stroke-width="1.6" marker-end="url(#a3)"/>
+
+  <rect x="718" y="140" width="190" height="62" rx="8" fill="#f4f4f6" stroke="#dcdce3" stroke-width="1.5"/>
+  <text x="813" y="167" font-size="14" fill="#141416" text-anchor="middle">post-processing</text>
+  <text x="813" y="188" font-size="11" fill="#8a8a96" text-anchor="middle">one sentence, no parameters</text>
+  <line x1="914" y1="171" x2="948" y2="171" stroke="#54545f" stroke-width="1.6" marker-end="url(#a3)"/>
+
+  <rect x="956" y="140" width="136" height="62" rx="8" fill="#ffffff" stroke="#dcdce3" stroke-width="1.5"/>
+  <text x="1024" y="180" font-size="22" font-weight="500" fill="#54545f" text-anchor="middle"
+        font-family="'IBM Plex Mono', monospace">0.82</text>
+
+  <!-- ===== divergence markers: numbered, not just coloured ===== -->
+  <line x1="359" y1="208" x2="359" y2="258" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="359" cy="233" r="11" fill="#fdf0e1" stroke="#b45309" stroke-width="1.8"/>
+  <text x="359" y="238" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">1</text>
+
+  <line x1="586" y1="208" x2="586" y2="258" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="586" cy="233" r="11" fill="#fdf0e1" stroke="#b45309" stroke-width="1.8"/>
+  <text x="586" y="238" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">2</text>
+
+  <line x1="813" y1="208" x2="813" y2="258" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="813" cy="233" r="11" fill="#fdf0e1" stroke="#b45309" stroke-width="1.8"/>
+  <text x="813" y="238" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">3</text>
+
+  <!-- ===== our row ===== -->
+  <text x="48" y="288" font-size="12" font-weight="600" fill="#b45309" letter-spacing="1.6"
+        font-family="'IBM Plex Mono', monospace">OUR REPRODUCTION</text>
+  <rect x="48" y="300" width="168" height="62" rx="8" fill="#f4f4f6" stroke="#dcdce3" stroke-width="1.5"/>
+  <text x="132" y="337" font-size="14" fill="#141416" text-anchor="middle">DRIVE images</text>
+  <line x1="222" y1="331" x2="256" y2="331" stroke="#54545f" stroke-width="1.6" marker-end="url(#a3)"/>
+
+  <rect x="264" y="300" width="190" height="62" rx="8" fill="#fdf0e1" stroke="#b45309" stroke-width="2.2"/>
+  <text x="359" y="327" font-size="14" fill="#141416" text-anchor="middle">CLAHE, our choice</text>
+  <text x="359" y="348" font-size="11" fill="#b45309" text-anchor="middle">assumption 1</text>
+  <line x1="460" y1="331" x2="494" y2="331" stroke="#54545f" stroke-width="1.6" marker-end="url(#a3)"/>
+
+  <rect x="502" y="300" width="168" height="62" rx="8" fill="#fdf0e1" stroke="#b45309" stroke-width="2.2"/>
+  <text x="586" y="327" font-size="14" fill="#141416" text-anchor="middle">official split</text>
+  <text x="586" y="348" font-size="11" fill="#b45309" text-anchor="middle">assumption 2</text>
+  <line x1="676" y1="331" x2="710" y2="331" stroke="#54545f" stroke-width="1.6" marker-end="url(#a3)"/>
+
+  <rect x="718" y="300" width="190" height="62" rx="8" fill="#fdf0e1" stroke="#b45309" stroke-width="2.2"/>
+  <text x="813" y="327" font-size="14" fill="#141416" text-anchor="middle">no post-processing</text>
+  <text x="813" y="348" font-size="11" fill="#b45309" text-anchor="middle">assumption 3</text>
+  <line x1="914" y1="331" x2="948" y2="331" stroke="#54545f" stroke-width="1.6" marker-end="url(#a3)"/>
+
+  <rect x="956" y="300" width="136" height="62" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/>
+  <text x="1024" y="340" font-size="22" font-weight="500" fill="#141416" text-anchor="middle"
+        font-family="'IBM Plex Mono', monospace">0.78</text>
+
+  <!-- ===== the gap, attributed ===== -->
+  <rect x="1130" y="140" width="162" height="222" rx="10" fill="#ffffff" stroke="#0c4a6e" stroke-width="2.5"/>
+  <text x="1211" y="174" font-size="12" font-weight="600" fill="#0c4a6e" text-anchor="middle" letter-spacing="1.4"
+        font-family="'IBM Plex Mono', monospace">THE GAP</text>
+  <text x="1211" y="214" font-size="28" font-weight="500" fill="#141416" text-anchor="middle"
+        font-family="'IBM Plex Mono', monospace">0.04</text>
+  <text x="1211" y="236" font-size="12" fill="#54545f" text-anchor="middle">total Dice</text>
+  <line x1="1150" y1="254" x2="1272" y2="254" stroke="#dcdce3" stroke-width="1"/>
+  <text x="1211" y="283" font-size="18" font-weight="500" fill="#141416" text-anchor="middle"
+        font-family="'IBM Plex Mono', monospace">0.03</text>
+  <text x="1211" y="302" font-size="11" fill="#54545f" text-anchor="middle">attributed to 1-3</text>
+  <text x="1211" y="330" font-size="18" font-weight="500" fill="#141416" text-anchor="middle"
+        font-family="'IBM Plex Mono', monospace">0.01</text>
+  <text x="1211" y="349" font-size="11" fill="#54545f" text-anchor="middle">unexplained</text>
+
+  <line x1="48" y1="412" x2="1292" y2="412" stroke="#dcdce3" stroke-width="1"/>
+  <text x="48" y="442" font-size="14" fill="#54545f">We did not match the published score. Three underspecified steps account for most of the difference, which is the useful result.</text>
+  <text x="48" y="469" font-size="13" fill="#54545f" font-family="'IBM Plex Mono', monospace">mean of 3 seeds, +/- 0.009 &#183; PyTorch, MONAI, Weights &amp; Biases</text>
+  <text x="48" y="495" font-size="12" fill="#8a8a96" font-family="'IBM Plex Mono', monospace">team of 4 &#183; my part: data pipeline, evaluation harness, ablation study</text>
+</svg>

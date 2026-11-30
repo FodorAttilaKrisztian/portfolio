@@ -1,0 +1,56 @@
+# =============================================================================
+# NETLIFY CONFIGURATION
+# -----------------------------------------------------------------------------
+# Netlify reads this file automatically. With it in place you can drag the
+# `dist` folder onto netlify.com, or connect the repository, and the settings
+# below are applied without filling in anything in the dashboard.
+# =============================================================================
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Pin the Node version so the build does not break when Netlify updates its
+  # default. Keep this close to the version you develop on.
+  NODE_VERSION = "22"
+
+# -----------------------------------------------------------------------------
+# SINGLE PAGE APP FALLBACK -- the important one.
+#
+# Your project pages, for example /projects/driftwatch, exist only in the
+# browser: React Router creates them after the page loads. There is no such
+# folder on the server. Without this rule, opening that address directly, or
+# reloading it, or following a link someone shared, returns 404.
+#
+# This tells Netlify to answer every request with index.html and let React
+# Router work out which page was wanted.
+# -----------------------------------------------------------------------------
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# -----------------------------------------------------------------------------
+# SECURITY HEADERS
+# A static portfolio has a small attack surface, but these cost nothing and
+# are the sort of thing a reviewer notices.
+# -----------------------------------------------------------------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Stop other sites embedding your page in an invisible frame.
+    X-Frame-Options = "DENY"
+    # Stop the browser guessing a file is a different type than you served.
+    X-Content-Type-Options = "nosniff"
+    # Do not leak the full URL of your page to sites you link to.
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    # This site needs none of these, so switch them off explicitly.
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Hashed asset filenames change whenever the content changes, so they are safe
+# to cache permanently.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

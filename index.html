@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- ===================================================================
+         EDIT THESE.
+
+         The <title> and description below are what Google and LinkedIn show
+         when someone shares your link. They are also overwritten at runtime
+         from src/content/profile.ts, but set them here too: a crawler that does
+         not run JavaScript only ever sees this file.
+
+         Replace "Your Name" and the URLs, then leave it alone.
+         =================================================================== -->
+    <title>Your Name - Portfolio</title>
+    <meta name="description" content="Portfolio, projects and background." />
+    <meta name="author" content="Your Name" />
+
+    <!-- Link preview on LinkedIn, Slack, Discord, Facebook.
+         og:image must be an ABSOLUTE url, and about 1200x630 pixels. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Your Name - Portfolio" />
+    <meta property="og:description" content="Portfolio, projects and background." />
+    <meta property="og:url" content="https://your-site.netlify.app" />
+    <meta property="og:image" content="https://your-site.netlify.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Web fonts. preconnect starts the connection early, which removes a
+         noticeable delay on first load. display=swap shows your text in the
+         fallback font immediately rather than leaving a blank space, so the
+         page is still readable offline or on a bad connection. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

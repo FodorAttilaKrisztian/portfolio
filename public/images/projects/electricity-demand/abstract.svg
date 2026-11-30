@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- EXAMPLE, built from public/images/abstract-template.svg.
+     1340 x 536 (2.5:1), clears the Elsevier minimum. Replace with your own. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 536" width="1340" height="536"
+     font-family="'IBM Plex Sans', system-ui, -apple-system, sans-serif" role="img"
+     aria-label="Four years of hourly zonal load and ERA5 weather feed a leak-free feature pipeline, which trains a LightGBM model and a temporal convolutional network against a seasonal-naive baseline; the network reaches 3.1 percent MAPE with 91 percent interval coverage.">
+
+  <rect width="1340" height="536" fill="#ffffff"/>
+  <defs>
+    <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#54545f"/>
+    </marker>
+  </defs>
+
+  <text x="48" y="60" font-size="25" font-weight="600" fill="#141416"
+        font-family="'Space Grotesk', system-ui, sans-serif">Calibrated 24-hour electricity demand forecasting</text>
+  <text x="48" y="90" font-size="15" fill="#54545f">Six Hungarian distribution zones, four years of hourly data, retrained daily on one CPU</text>
+
+  <!-- inputs -->
+  <rect x="48" y="140" width="212" height="180" rx="10" fill="#f4f4f6" stroke="#dcdce3" stroke-width="1.5"/>
+  <text x="154" y="174" font-size="12" font-weight="600" fill="#54545f" text-anchor="middle" letter-spacing="1.6"
+        font-family="'IBM Plex Mono', monospace">INPUTS</text>
+  <text x="154" y="209" font-size="15" fill="#141416" text-anchor="middle">Hourly zonal load</text>
+  <text x="154" y="234" font-size="13" fill="#54545f" text-anchor="middle">210 k hours, 6 zones</text>
+  <text x="154" y="266" font-size="15" fill="#141416" text-anchor="middle">ERA5 weather</text>
+  <text x="154" y="291" font-size="13" fill="#54545f" text-anchor="middle">+ holiday calendar</text>
+
+  <line x1="270" y1="230" x2="318" y2="230" stroke="#54545f" stroke-width="1.8" marker-end="url(#a1)"/>
+
+  <!-- my contribution -->
+  <rect x="328" y="126" width="254" height="208" rx="10" fill="#fdf0e1" stroke="#b45309" stroke-width="2.5"/>
+  <text x="455" y="160" font-size="12" font-weight="600" fill="#b45309" text-anchor="middle" letter-spacing="1.6"
+        font-family="'IBM Plex Mono', monospace">MY PIPELINE</text>
+  <text x="455" y="196" font-size="17" font-weight="600" fill="#141416" text-anchor="middle">Leak-free features</text>
+  <text x="455" y="224" font-size="13" fill="#54545f" text-anchor="middle">fitted inside the fold only</text>
+  <text x="455" y="250" font-size="13" fill="#54545f" text-anchor="middle">DST and outage handling</text>
+  <text x="455" y="276" font-size="13" fill="#54545f" text-anchor="middle">rolling-origin splits</text>
+  <text x="455" y="310" font-size="13" fill="#b45309" text-anchor="middle" font-style="italic">no shuffled cross-validation</text>
+
+  <line x1="592" y1="230" x2="636" y2="230" stroke="#54545f" stroke-width="1.8" marker-end="url(#a1)"/>
+
+  <!-- two competing models -->
+  <rect x="646" y="136" width="196" height="80" rx="10" fill="#f4f4f6" stroke="#dcdce3" stroke-width="1.5"/>
+  <text x="744" y="168" font-size="15" font-weight="600" fill="#141416" text-anchor="middle">LightGBM</text>
+  <text x="744" y="192" font-size="13" fill="#54545f" text-anchor="middle">engineered lag features</text>
+
+  <rect x="646" y="232" width="196" height="80" rx="10" fill="#f4f4f6" stroke="#dcdce3" stroke-width="1.5"/>
+  <text x="744" y="264" font-size="15" font-weight="600" fill="#141416" text-anchor="middle">TCN</text>
+  <text x="744" y="288" font-size="13" fill="#54545f" text-anchor="middle">raw sequences</text>
+
+  <!-- the baseline, dashed and set apart to show it is the reference -->
+  <rect x="646" y="328" width="196" height="46" rx="10" fill="#ffffff" stroke="#0c4a6e" stroke-width="1.5"
+        stroke-dasharray="5 4"/>
+  <text x="744" y="357" font-size="13" fill="#0c4a6e" text-anchor="middle">seasonal-naive baseline</text>
+
+  <line x1="852" y1="230" x2="896" y2="230" stroke="#54545f" stroke-width="1.8" marker-end="url(#a1)"/>
+
+  <!-- output -->
+  <rect x="906" y="140" width="188" height="180" rx="10" fill="#f4f4f6" stroke="#dcdce3" stroke-width="1.5"/>
+  <text x="1000" y="174" font-size="12" font-weight="600" fill="#54545f" text-anchor="middle" letter-spacing="1.6"
+        font-family="'IBM Plex Mono', monospace">OUTPUT</text>
+  <text x="1000" y="209" font-size="15" fill="#141416" text-anchor="middle">24 h forecast</text>
+  <text x="1000" y="234" font-size="13" fill="#54545f" text-anchor="middle">+ 90% interval</text>
+  <text x="1000" y="266" font-size="13" fill="#54545f" text-anchor="middle">per zone,</text>
+  <text x="1000" y="288" font-size="13" fill="#54545f" text-anchor="middle">per hour</text>
+
+  <line x1="1104" y1="230" x2="1140" y2="230" stroke="#54545f" stroke-width="1.8" marker-end="url(#a1)"/>
+
+  <!-- result -->
+  <rect x="1150" y="140" width="142" height="180" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/>
+  <text x="1221" y="174" font-size="11" font-weight="600" fill="#b45309" text-anchor="middle" letter-spacing="1.4"
+        font-family="'IBM Plex Mono', monospace">RESULT</text>
+  <text x="1221" y="218" font-size="32" font-weight="500" fill="#141416" text-anchor="middle"
+        font-family="'IBM Plex Mono', monospace">3.1%</text>
+  <text x="1221" y="241" font-size="13" fill="#54545f" text-anchor="middle">MAPE</text>
+  <text x="1221" y="276" font-size="22" font-weight="500" fill="#141416" text-anchor="middle"
+        font-family="'IBM Plex Mono', monospace">91%</text>
+  <text x="1221" y="299" font-size="13" fill="#54545f" text-anchor="middle">coverage</text>
+
+  <line x1="48" y1="412" x2="1292" y2="412" stroke="#dcdce3" stroke-width="1"/>
+  <text x="48" y="443" font-size="14" fill="#54545f">Beats the 6.4% operational baseline, and the intervals are calibrated, so a planner can act on the width and not only the point forecast.</text>
+  <text x="48" y="470" font-size="13" fill="#54545f" font-family="'IBM Plex Mono', monospace">mean of 5 seeds, +/- 0.14 pp &#183; Python, PyTorch, LightGBM, DuckDB, FastAPI, Docker</text>
+  <text x="48" y="496" font-size="12" fill="#8a8a96" font-family="'IBM Plex Mono', monospace">sole author, MSc thesis, supervised</text>
+</svg>

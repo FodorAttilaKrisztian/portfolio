@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ===========================================================================
+  GRAPHICAL ABSTRACT TEMPLATE
+  ---------------------------------------------------------------------------
+  Copy to public/images/projects/<your-project>/abstract.svg and edit the text.
+  It is a plain text file: open it in VS Code, change the words between the
+  <text> tags, save, refresh the browser.
+
+  WHAT IT IS FOR
+  One image that lets a reader understand the whole project in about ten
+  seconds without reading anything else. Not decoration, not a screenshot.
+  The standard shape, left to right:
+
+      INPUTS  ->  WHAT YOU BUILT  ->  OUTPUT  ->  THE HEADLINE NUMBER
+
+  THE SIZE IS NOT ARBITRARY
+  1340 x 536 px, a 2.5:1 ratio. That clears Elsevier's stated minimum for a
+  graphical abstract (1328 x 531 at 300 dpi), so the same file works in a paper
+  submission. Cell Press asks for 1200 px square instead -- publishers disagree,
+  so if you have a target venue, follow theirs. Being SVG, this scales to
+  either without loss.
+
+  RULES, and they come from published guidance
+    1. One panel, one message, a clear start and end.
+    2. Five boxes at most. More than that is a system diagram, not an abstract.
+    3. Put the number IN the picture. The result box is the point.
+    4. Colour YOUR contribution. Leave everything you did not build in grey, so
+       a reader sees your share at a glance.
+    5. Sparing, jargon-free text. Spell out acronyms or drop them.
+    6. No text below 13 px -- it will be half this size on a phone.
+    7. No red-green pairs, and never colour as the only signal. Here the
+       contribution is marked by colour AND a heavier border AND a label.
+    8. No white border around the edge.
+
+  WHY SVG RATHER THAN PNG
+    - sharp at any size, including on a high-density screen
+    - a few kilobytes, so the page stays fast
+    - it is text, so Git shows a real diff when you change it
+    - you can fix one word without redrawing the whole image
+
+  PREFER TO DRAW IT? Use draw.io, Excalidraw, Figma, Inkscape or Penpot and
+  EXPORT AS SVG into the same folder. Keep the left-to-right shape.
+
+  THE PALETTE  (deliberately light: a figure on a white ground is the
+  publication convention, and means this file can go straight into a paper)
+    #141416  near-black, text
+    #54545f  grey, supporting text and anything you did not build
+    #b45309  accent, YOUR contribution only  (4.9:1 on white, so it is legible)
+    #fdf0e1  pale accent, fill for your contribution
+    #0c4a6e  second colour, distinguishable from the accent in greyscale too
+    #dcdce3  hairlines
+  ===========================================================================
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 536" width="1340" height="536"
+     font-family="'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+     role="img"
+     aria-label="Template graphical abstract: inputs flow into the component you built, which produces an output, with the headline result on the right.">
+
+  <rect width="1340" height="536" fill="#ffffff"/>
+
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+            orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#54545f"/>
+    </marker>
+  </defs>
+
+  <!-- ===== Title: say what the figure shows, in one line ===== -->
+  <text x="48" y="62" font-size="25" font-weight="600" fill="#141416"
+        font-family="'Space Grotesk', system-ui, sans-serif">Project name: what it does, in one line</text>
+  <text x="48" y="92" font-size="15" fill="#54545f">Subtitle: the dataset, the setting, or the constraint that mattered</text>
+
+  <!-- ===== STAGE 1: INPUTS  (grey: you did not create the data) ===== -->
+  <rect x="48" y="150" width="240" height="190" rx="10" fill="#f4f4f6" stroke="#dcdce3" stroke-width="1.5"/>
+  <text x="168" y="186" font-size="12" font-weight="600" fill="#54545f" text-anchor="middle"
+        letter-spacing="1.6" font-family="'IBM Plex Mono', monospace">INPUTS</text>
+  <text x="168" y="223" font-size="16" fill="#141416" text-anchor="middle">Your data source</text>
+  <text x="168" y="250" font-size="14" fill="#54545f" text-anchor="middle">Size, e.g. 210 k rows</text>
+  <text x="168" y="276" font-size="14" fill="#54545f" text-anchor="middle">Period or resolution</text>
+  <text x="168" y="302" font-size="14" fill="#54545f" text-anchor="middle">Second source, if any</text>
+
+  <line x1="298" y1="245" x2="358" y2="245" stroke="#54545f" stroke-width="1.8" marker-end="url(#arw)"/>
+
+  <!-- ===== STAGE 2: WHAT YOU BUILT  (accent + heavier border + label) ===== -->
+  <rect x="368" y="136" width="330" height="218" rx="10" fill="#fdf0e1" stroke="#b45309" stroke-width="2.5"/>
+  <text x="533" y="172" font-size="12" font-weight="600" fill="#b45309" text-anchor="middle"
+        letter-spacing="1.6" font-family="'IBM Plex Mono', monospace">WHAT I BUILT</text>
+  <text x="533" y="211" font-size="18" font-weight="600" fill="#141416" text-anchor="middle">The method or system</text>
+  <text x="533" y="243" font-size="14" fill="#54545f" text-anchor="middle">The key design decision</text>
+  <text x="533" y="269" font-size="14" fill="#54545f" text-anchor="middle">The second one</text>
+  <text x="533" y="295" font-size="14" fill="#54545f" text-anchor="middle">The third one</text>
+  <text x="533" y="327" font-size="13" fill="#b45309" text-anchor="middle" font-style="italic">the part a reader should remember</text>
+
+  <line x1="708" y1="245" x2="768" y2="245" stroke="#54545f" stroke-width="1.8" marker-end="url(#arw)"/>
+
+  <!-- ===== STAGE 3: OUTPUT ===== -->
+  <rect x="778" y="150" width="240" height="190" rx="10" fill="#f4f4f6" stroke="#dcdce3" stroke-width="1.5"/>
+  <text x="898" y="186" font-size="12" font-weight="600" fill="#54545f" text-anchor="middle"
+        letter-spacing="1.6" font-family="'IBM Plex Mono', monospace">OUTPUT</text>
+  <text x="898" y="223" font-size="16" fill="#141416" text-anchor="middle">What it produces</text>
+  <text x="898" y="250" font-size="14" fill="#54545f" text-anchor="middle">Form of the output</text>
+  <text x="898" y="276" font-size="14" fill="#54545f" text-anchor="middle">Who consumes it</text>
+
+  <line x1="1028" y1="245" x2="1068" y2="245" stroke="#54545f" stroke-width="1.8" marker-end="url(#arw)"/>
+
+  <!-- ===== STAGE 4: THE NUMBER. The reason the figure exists. ===== -->
+  <rect x="1078" y="150" width="214" height="190" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/>
+  <text x="1185" y="186" font-size="12" font-weight="600" fill="#b45309" text-anchor="middle"
+        letter-spacing="1.6" font-family="'IBM Plex Mono', monospace">RESULT</text>
+  <text x="1185" y="243" font-size="40" font-weight="500" fill="#141416" text-anchor="middle"
+        font-family="'IBM Plex Mono', monospace">0.00</text>
+  <text x="1185" y="272" font-size="14" fill="#54545f" text-anchor="middle">metric name</text>
+  <text x="1185" y="301" font-size="14" fill="#0c4a6e" text-anchor="middle">baseline was 0.00</text>
+
+  <!-- ===== Footer: the one sentence a reader should leave with ===== -->
+  <line x1="48" y1="412" x2="1292" y2="412" stroke="#dcdce3" stroke-width="1"/>
+  <text x="48" y="444" font-size="14" fill="#54545f">One sentence: what is now possible that was not before, and under what conditions.</text>
+  <text x="48" y="472" font-size="13" fill="#54545f" font-family="'IBM Plex Mono', monospace">Stack: the real tools. Role: say if this was team work.</text>
+  <text x="48" y="500" font-size="12" fill="#8a8a96">Replace every line of this text. If a box is empty, delete the box.</text>
+</svg>

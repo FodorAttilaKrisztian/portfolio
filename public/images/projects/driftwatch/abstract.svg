@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- EXAMPLE. 1340 x 536 (2.5:1). Replace with your own. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 536" width="1340" height="536"
+     font-family="'IBM Plex Sans', system-ui, -apple-system, sans-serif" role="img"
+     aria-label="A scheduled job sends each incoming batch to driftwatch, which compares it against a stored reference profile and either passes the batch to the model or raises a report naming the feature that moved and its direction.">
+
+  <rect width="1340" height="536" fill="#ffffff"/>
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#54545f"/>
+    </marker>
+    <marker id="a2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <text x="48" y="60" font-size="25" font-weight="600" fill="#141416"
+        font-family="'Space Grotesk', system-ui, sans-serif">driftwatch: catching silent input changes before predictions go out</text>
+  <text x="48" y="90" font-size="15" fill="#54545f">Built after an upstream provider switched a temperature field from Celsius to Kelvin and nothing failed for eleven days</text>
+
+  <!-- scheduled job -->
+  <rect x="48" y="176" width="208" height="124" rx="10" fill="#f4f4f6" stroke="#dcdce3" stroke-width="1.5"/>
+  <text x="152" y="210" font-size="12" font-weight="600" fill="#54545f" text-anchor="middle" letter-spacing="1.6"
+        font-family="'IBM Plex Mono', monospace">SCHEDULED JOB</text>
+  <text x="152" y="245" font-size="15" fill="#141416" text-anchor="middle">incoming batch</text>
+  <text x="152" y="270" font-size="13" fill="#54545f" text-anchor="middle">50 k rows, 14 features</text>
+
+  <line x1="266" y1="238" x2="314" y2="238" stroke="#54545f" stroke-width="1.8" marker-end="url(#a2)"/>
+
+  <!-- the tool: my contribution -->
+  <rect x="324" y="158" width="286" height="176" rx="10" fill="#fdf0e1" stroke="#b45309" stroke-width="2.5"/>
+  <text x="467" y="192" font-size="12" font-weight="600" fill="#b45309" text-anchor="middle" letter-spacing="1.6"
+        font-family="'IBM Plex Mono', monospace">DRIFTWATCH</text>
+  <text x="467" y="228" font-size="17" font-weight="600" fill="#141416" text-anchor="middle">compare against profile</text>
+  <text x="467" y="256" font-size="13" fill="#54545f" text-anchor="middle">PSI for numeric features</text>
+  <text x="467" y="282" font-size="13" fill="#54545f" text-anchor="middle">chi-square for categorical</text>
+  <text x="467" y="314" font-size="12" fill="#b45309" text-anchor="middle" font-style="italic">thresholds calibrated on 6 months of real data</text>
+
+  <!-- reference profile, feeding up from below -->
+  <rect x="324" y="372" width="286" height="72" rx="10" fill="#ffffff" stroke="#0c4a6e" stroke-width="1.5"
+        stroke-dasharray="5 4"/>
+  <text x="467" y="400" font-size="14" font-weight="600" fill="#0c4a6e" text-anchor="middle">reference profile</text>
+  <text x="467" y="424" font-size="12" fill="#54545f" text-anchor="middle">quantiles, null rate, cardinality, dtype</text>
+  <line x1="467" y1="368" x2="467" y2="344" stroke="#54545f" stroke-width="1.8" marker-end="url(#a2)"/>
+
+  <!-- two outcomes -->
+  <line x1="620" y1="208" x2="672" y2="178" stroke="#54545f" stroke-width="1.8" marker-end="url(#a2)"/>
+  <line x1="620" y1="268" x2="672" y2="300" stroke="#b45309" stroke-width="1.8" marker-end="url(#a2b)"/>
+
+  <rect x="682" y="140" width="266" height="80" rx="10" fill="#f4f4f6" stroke="#dcdce3" stroke-width="1.5"/>
+  <text x="815" y="172" font-size="15" font-weight="600" fill="#141416" text-anchor="middle">within tolerance</text>
+  <text x="815" y="196" font-size="13" fill="#54545f" text-anchor="middle">batch passes to the model</text>
+
+  <rect x="682" y="268" width="266" height="104" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/>
+  <text x="815" y="300" font-size="15" font-weight="600" fill="#141416" text-anchor="middle">drift report</text>
+  <text x="815" y="324" font-size="13" fill="#54545f" text-anchor="middle">names the feature that moved</text>
+  <text x="815" y="348" font-size="13" fill="#54545f" text-anchor="middle">and the direction of the shift</text>
+
+  <line x1="958" y1="320" x2="1002" y2="320" stroke="#b45309" stroke-width="1.8" marker-end="url(#a2b)"/>
+
+  <!-- result -->
+  <rect x="1012" y="176" width="280" height="196" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/>
+  <text x="1152" y="210" font-size="12" font-weight="600" fill="#b45309" text-anchor="middle" letter-spacing="1.6"
+        font-family="'IBM Plex Mono', monospace">ON REPLAY</text>
+  <text x="1152" y="256" font-size="34" font-weight="500" fill="#141416" text-anchor="middle"
+        font-family="'IBM Plex Mono', monospace">11 days</text>
+  <text x="1152" y="281" font-size="13" fill="#54545f" text-anchor="middle">earlier than I noticed by eye</text>
+  <text x="1152" y="322" font-size="22" font-weight="500" fill="#141416" text-anchor="middle"
+        font-family="'IBM Plex Mono', monospace">78 ms</text>
+  <text x="1152" y="346" font-size="13" fill="#54545f" text-anchor="middle">overhead per 50 k-row batch</text>
+
+  <line x1="48" y1="470" x2="1292" y2="470" stroke="#dcdce3" stroke-width="1"/>
+  <text x="48" y="498" font-size="13" fill="#54545f" font-family="'IBM Plex Mono', monospace">one real incident, replayed &#183; ~600 lines &#183; Python, Polars, Typer, GitHub Actions, pytest &#183; sole author</text>
+</svg>

@@ -1,0 +1,313 @@
+@import 'tailwindcss';
+
+/* Self-hosted fonts, installed from npm (Fontsource) rather than loaded from
+   the Google Fonts CDN. Two reasons: no third-party request means nothing to
+   disclose in a privacy notice, and the page still renders with no network.
+
+   NOTE THE `latin-` PREFIX. The plain `@fontsource/<font>/400.css` import pulls
+   in every subset the font ships -- latin, latin-ext, cyrillic, greek,
+   vietnamese -- which on this project meant 113 font files and 1.7 MB in the
+   build output. Browsers only download the subset they need, so it is not
+   wasted bandwidth, but it is a needlessly huge folder to deploy.
+
+   If you write in a language that needs another subset, swap the prefix:
+   `latin-ext-400.css` covers Hungarian, Polish and Czech accents, and
+   `cyrillic-400.css` covers Russian. Check your own name renders correctly.
+
+   Only the weights actually used are imported. Adding a weight to a Tailwind
+   class without importing it here makes the browser synthesise a fake bold,
+   which looks wrong. */
+@import '@fontsource/space-grotesk/latin-500.css';
+@import '@fontsource/space-grotesk/latin-600.css';
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-500.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
+
+/* ===========================================================================
+   DESIGN TOKENS
+   ---------------------------------------------------------------------------
+   Dark is the primary identity here, not an afterthought toggle.
+
+   The palette is deliberately NEUTRAL near-black with exactly ONE vivid
+   accent. That restraint is what stops a portfolio looking like a template:
+   two or three competing accent colours is the most common way a dark theme
+   turns into a toy.
+
+   Do not edit these by hand -- pick or edit a preset in src/content/theme.ts.
+   =========================================================================== */
+:root {
+  /* four layers of near-black, each a small step apart */
+  --bg: #0a0a0b;
+  --surface: #141416;
+  --surface-2: #1e1e21;
+  --border: #26262a;
+
+  /* text: three weights of presence */
+  --ink: #ededee;
+  --ink-muted: #a2a2ab;
+  --ink-faint: #71717a;
+
+  /* the single accent */
+  --brand: #ff9e3d;
+  --brand-ink: #0a0a0b;
+  --brand-soft: #2a1d0e;
+
+  /* second colour, for charts and figures ONLY, never for interface state.
+     Amber and cyan are distinguishable under every common form of colour
+     blindness, unlike a red-green pair. */
+  --accent: #0e8fa8;
+
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --radius: 10px;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  /* Type scale. Each step is a fixed ratio apart rather than an arbitrary
+     number, which is what gives a page a consistent rhythm. */
+  --text-mono-xs: 0.6875rem;
+  --text-mono-sm: 0.8125rem;
+}
+
+/* ===========================================================================
+   BASE
+   =========================================================================== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 2rem;
+    /* make native scrollbars and form controls match the dark theme */
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Headings use the display face and tighter tracking. Body stays in Plex
+     Sans: a display face is for short strings, never for paragraphs. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  /* Tabular figures so numbers in a results table line up in columns. */
+  :where(td, th, dd, .tnum) {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* WCAG 2.2: focus must be visible and must not be hidden behind sticky
+     elements. Required, not decorative -- do not remove. */
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  ::selection {
+    background: var(--brand);
+    color: var(--brand-ink);
+  }
+
+  /* Some users get motion sickness from movement. Honour the system setting. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ===========================================================================
+   UTILITIES
+   =========================================================================== */
+
+/* A small uppercase mono label. Used for section eyebrows and metric names --
+   the detail that makes a page read as instrumentation rather than brochure. */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+@utility rule-top {
+  border-top: 1px solid var(--border);
+}
+
+/* Hidden visually, still read aloud by a screen reader. */
+@utility sr-only-focusable {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Thin, dark scrollbars so the sidebar and panes do not get a bright gutter. */
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--surface-2) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--surface-2);
+    border-radius: 6px;
+    border: 3px solid var(--bg);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   THE CURSOR RING
+   ---------------------------------------------------------------------------
+   Two definitions, because the two theme modes need opposite blend modes.
+
+   On DARK: `plus-lighter` adds light, so the ring glows against near-black.
+   On LIGHT: adding light to white gives white, so the ring would vanish.
+   `multiply` darkens instead, and a heavier border keeps it readable over
+   both white panels and photographs.
+
+   `data-theme-mode` is written onto <html> by applyTheme() in
+   src/content/theme.ts.
+   --------------------------------------------------------------------------- */
+.cursor-ring {
+  border: 1px solid color-mix(in oklab, var(--brand) 70%, transparent);
+  mix-blend-mode: plus-lighter;
+}
+
+[data-theme-mode='light'] .cursor-ring {
+  /* Thicker and fully opaque: multiply over a white background leaves very
+     little of a hairline visible. */
+  border-width: 1.5px;
+  border-color: var(--brand);
+  mix-blend-mode: multiply;
+  /* A faint fill so the ring still reads when it is over a white card, where
+     the border alone can disappear into the page. */
+  background: color-mix(in oklab, var(--brand) 10%, transparent);
+}
+
+/* KaTeX renders maths at its own colour by default; inherit ours instead. */
+.katex {
+  color: var(--ink);
+  font-size: 1.05em;
+}
+.katex-display {
+  margin: 1.25rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 2px;
+}
+
+/* ===========================================================================
+   EFFECT KEYFRAMES
+   ---------------------------------------------------------------------------
+   Switch effects on and off in src/content/effects.ts, not here.
+   Both are wrapped so that a visitor who has asked for reduced motion gets a
+   static version rather than a disabled-but-still-moving one.
+   =========================================================================== */
+
+/* The indeterminate bar in the preloader. It sweeps rather than filling,
+   because there is no honest percentage to report. */
+@keyframes preloader-sweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}
+
+.preloader-bar {
+  animation: preloader-sweep 900ms cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* The blinking caret for the typewriter. */
+@keyframes caret-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  95% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.caret {
+  display: inline-block;
+  margin-left: 0.08em;
+  font-weight: 400;
+  color: var(--brand);
+  animation: caret-blink 1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader-bar,
+  .caret {
+    animation: none;
+  }
+}
+
+/* Lift a card slightly on hover. Transform only -- it is composited, so it
+   does not trigger layout the way animating height or margin would. */
+@utility lift {
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    box-shadow 260ms ease;
+}
+@utility lift-hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 40px -18px rgb(0 0 0 / 0.6);
+}

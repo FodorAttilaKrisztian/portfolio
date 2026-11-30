@@ -150,7 +150,7 @@ export const site = {
   description:
     'Portfolio of Attila Krisztián Fodor, Artificial Intelligence MSc student at Eötvös Loránd University. Showcasing software development, data science and machine learning projects.',
   /** Your deployed URL, no trailing slash. Fill in after the first deploy. */
-  url: 'https://your-site.netlify.app',
+  url: 'https://attila-fodor-portfolio.netlify.app',
   /** Which pages exist. The guideline's page anatomy is Home, About, Projects,
    *  Evidence, Contact. Turn one off and it leaves the navigation too. An empty
    *  page looks worse than a missing one. */
